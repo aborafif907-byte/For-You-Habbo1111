@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>OnlyForHabbo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="hearts"></div>
+
+  <div class="container">
+    <h1>OnlyForHabbo ❤️</h1>
+    <button id="continueBtn">Continue</button>
+  </div>
+
+  <iframe id="ytmusic" 
+          src="https://www.youtube.com/embed/pFxc7C_lME4?enablejsapi=1"
+          allow="autoplay"
+          style="display:none;">
+  </iframe>
+
+  <script>
+    const btn = document.getElementById('continueBtn');
+    const iframe = document.getElementById('ytmusic');
+
+    btn.addEventListener('click', () => {
+      iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+      setTimeout(() => {
+        window.location.href = "second.html";
+      }, 100);
+    });
+  </script>
+
+</body>
+</html>
